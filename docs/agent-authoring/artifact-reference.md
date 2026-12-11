@@ -21,7 +21,7 @@ The editable contract contains `metadata.json` and one UTF-8 JSON object per rec
 
 Export IDs connect records inside the package. Preserve the exact ID and its JSON type in every reference. Existing exports may use integers or UUID strings. The deployment path maps records to the target's own identities. Use a reviewed migration for logical renames and a reviewed retirement for removals; a changed-only apply can retain omitted jobs and edges.
 
-- An ingestion job has one source detail. Deliberately reuse or add a linked service and confirm the selector, staging target, keys and incremental strategy. Excel ingestion selects one workbook sheet per source detail.
+- An ingestion job has one source detail. Deliberately reuse or add a linked service and confirm the selector, staging target, keys and incremental strategy. Excel ingestion selects one sheet per source detail.
 - Transformations need stable aliases, ordered steps, explicit business grain, write mode and quality checks. Include dependencies for runtime prerequisites. Review full-state assumptions before overwrite, SCD2 removal detection or backfill. For incremental authoring, check timestamp precision and retain a stable batch identity.
 - A service job needs a matching service configuration with a handler supported by the target runtime. Optional `source_linked_service_config_id` and `target_linked_service_config_id` inside `configValue` refer to package linked-service IDs.
 - Domain mappings record ownership or grouping. Dependency edges control readiness. Review duplicate, missing and cyclic edges across the intended graph.

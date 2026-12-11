@@ -38,10 +38,12 @@ test('validates a client-side addition and reports contract reference and bindin
 
   archived.linkedServiceConfigId = 999;
   archived.sourceSelectQuery.path = '${ENV.REST_BASE_URL}';
+  archived.jobId = 990;
   await write('source-details/archived-orders.json', archived);
   await assert.rejects(run(process.execPath, args), error => {
     assert.match(error.stderr, /linkedServiceConfigId does not resolve/);
     assert.match(error.stderr, /REST_BASE_URL is undeclared or outside its scope/);
+    assert.match(error.stderr, /ingestion requires exactly one source detail/);
     return error.code === 1;
   });
 

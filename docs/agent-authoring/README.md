@@ -58,7 +58,7 @@ npm run validate:metadata -- ../client-metadata/contract-template
 npm run validate:metadata -- ../client-metadata/contract-template --manifest ../client-metadata/deployment-variable-manifest.json --values ../client-metadata/value-sets/dev.example.json
 ~~~
 
-The checker reads JSON objects in an expanded V2 contract, verifies inventory counts, IDs, common record references and dependency cycles, and checks environment declarations and optional value coverage. It reads a root manifest, or a sibling manifest for a directory named `contract-template`. Pass `--manifest` for another location. It prints file and field errors and exits nonzero when checks fail. It reports whether target bindings were checked.
+The checker reads JSON objects in an expanded V2 contract, verifies inventory counts, IDs, ingestion source counts, common record references and dependency cycles, and checks environment declarations and optional value coverage. It reads a root manifest, or a sibling manifest for a directory named `contract-template`. Pass `--manifest` for another location. It prints file and field errors and exits nonzero when checks fail. It reports whether target bindings were checked.
 
 Run the client repository's version-matched export and release checks as well. The Academy checker covers structure and references. Use the client tooling for exporter section checksums, runtime connector and transformation rules, the effective graph with deployed records, and target checks.
 

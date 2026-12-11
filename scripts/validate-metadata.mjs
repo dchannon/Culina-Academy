@@ -17,6 +17,7 @@ const token = /\${ENV\.([A-Za-z][A-Za-z0-9_]*)}/g;
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const validId = value => typeof value === 'string' ? uuid.test(value) : Number.isSafeInteger(value) && value > 0;
+const repositoryEntries = new Set(['.git', '.gitignore', '.gitattributes', 'AGENTS.md', 'README.md', 'LICENSE']);
 
 async function validate(root, options) {
   const errors = [];
@@ -48,6 +49,7 @@ async function validate(root, options) {
     const entries = await readdir(path.join(root, relative), { withFileTypes: true });
     for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
       const file = relative ? `${relative}/${entry.name}` : entry.name;
+      if (!relative && repositoryEntries.has(entry.name)) continue;
       if (entry.isSymbolicLink()) {
         issue(file, 'symbolic links are outside the supported package shape');
         continue;
@@ -107,6 +109,7 @@ async function validate(root, options) {
   const domains = index('domains');
   const domainNames = index('domains', 'domainName');
   const dependencies = new Map([...jobs.keys()].map(id => [id, new Set()]));
+  const sourceCounts = new Map();
   const jobNames = new Set();
   for (const { file, data } of folders.get('jobs')) {
     const key = typeof data.entityName === 'string' ? data.entityName.trim().toLowerCase() : '';
@@ -123,6 +126,9 @@ async function validate(root, options) {
       if (data.clientId !== undefined && data.clientId !== metadata.clientId) issue(file, 'clientId differs from metadata.json');
       if (folder === 'source-details' && data.linkedServiceConfigId != null) {
         reference(file, 'linkedServiceConfigId', data.linkedServiceConfigId, services);
+      }
+      if (folder === 'source-details') {
+        sourceCounts.set(data.jobId, (sourceCounts.get(data.jobId) ?? 0) + 1);
       }
       if (folder === 'service-configs') {
         if (!isObject(data.configValue) || data.configValue.schema_version !== '1.0' || !isObject(data.configValue.execution)) {
@@ -144,6 +150,11 @@ async function validate(root, options) {
       if (upstream.has(data.dependentJobId)) issue(file, 'duplicate dependency edge');
       upstream.add(data.dependentJobId);
     }
+  }
+
+  for (const { file, data } of folders.get('jobs')) {
+    const type = isText(data.jobType) ? data.jobType.trim().toLowerCase() : '';
+    if (type === 'ingestion' && sourceCounts.get(data.id) !== 1) issue(file, 'ingestion requires exactly one source detail');
   }
 
   const dependents = new Map([...jobs.keys()].map(id => [id, []]));
