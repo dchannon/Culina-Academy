@@ -1,5 +1,9 @@
 # Agent-Assisted Metadata Authoring with Data Culina
 
+[![Watch Agent-Assisted Metadata Authoring with Data Culina](../../assets/agent-assisted-metadata-authoring.jpg)](https://youtu.be/IxhpfWlDiLQ)
+
+[Watch on YouTube](https://youtu.be/IxhpfWlDiLQ) (1:43)
+
 Follow a small metadata change from an agent prompt to client review. Add an inactive file ingestion job for archived orders, reuse the existing file linked service, and validate the three-file change in a synthetic contract.
 
 ## Companion Guides

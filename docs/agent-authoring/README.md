@@ -2,6 +2,8 @@
 
 Use your agent harness to create or maintain Data Culina job configuration. Open your own metadata artifacts repository as the working directory and add an Academy checkout as a read-only reference. Review the [artifact reference](artifact-reference.md) before changing metadata; its authoring guidance was checked against Runtime 0.2.60.
 
+Watch the [1:43 tutorial and follow the companion chapters](../tutorials/agent-assisted-metadata-authoring.md).
+
 ## Connect The Repositories
 
 1. Clone or mount your organization's metadata artifact repository. Identify the directory containing the contract's `metadata.json` and job folders. Use a writable working branch.
