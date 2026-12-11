@@ -4,6 +4,8 @@ This hub connects Data Culina YouTube tutorials to the public framework document
 
 The episodes explain the fundamentals. For current connector capabilities, history behavior, and platform qualification, use the [Configuration Guide](../configuration/README.md), [History and Reporting](../concepts/history-and-reporting.md), and [Platform Guide](../platforms/README.md). These references describe the runtime 0.2.34 baseline reviewed on 8 October 2026.
 
+For a guided example of connecting your agent harness to Academy and your own metadata repository, see [Agent-Assisted Metadata Authoring with Data Culina](agent-assisted-metadata-authoring.md).
+
 ## Published Tutorials
 
 ### 01. From Metadata to Evidence
