@@ -17,10 +17,6 @@
     {
       "name": "SERVICE_API_URL",
       "value": "https://service.example.invalid/status"
-    },
-    {
-      "name": "CUSTOM_EXPORT_DESTINATION",
-      "value": "file:///C:/Example/exports"
     }
   ]
 }

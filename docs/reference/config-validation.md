@@ -23,6 +23,8 @@ node examples/current/verify.mjs
 
 The schema command validates four historical examples. The current verifier parses all current JSON, verifies package counts and GUID references, checks source/file/transformation/service shape, dataframe alias flow, dependency cycles, required token coverage/value-set scopes, and confirms promotion leaves portable secret/storage references intact. It performs no network, Spark, deployment, secret reads, or runtime job execution.
 
+For a contract in your own metadata repository, use the [agent authoring validator](../agent-authoring/README.md#validate-and-review). The client release pipeline supplies the runtime and target checks.
+
 ## Review Order
 
 1. Parse JSON, including nested encoded `configJson`, `sourceSelectQuery`, and `parameters` where present. Current service `configValue` must be an object, not an encoded string.

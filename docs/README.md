@@ -35,6 +35,7 @@ Choose a task below. For the shortest introduction, read [What Is Culina?](getti
 | Read | What it supports |
 | --- | --- |
 | [Configuration Guide](configuration/README.md) | Current contracts and workload choices |
+| [Agent-Assisted Metadata Authoring](agent-authoring/README.md) | Connect your harness, edit your artifact repo, and validate a change |
 | [Configuration Examples](configuration/config-examples.md) | Choose the right example set |
 | [Current Examples](../examples/current/README.md) | Current portable contract references |
 | [Sandbox Client Metadata Example](configuration/sandbox-client-example.md) | Complete original sandbox relationships |

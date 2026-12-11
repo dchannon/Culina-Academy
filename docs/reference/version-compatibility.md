@@ -7,7 +7,8 @@ Current reference: source date **2026-10-08**, snapshot **`0acd952`**, runtime p
 | Material | Current version | Notes |
 | --- | --- | --- |
 | Culina Academy docs | 2.2.0 | Public operating documentation; not a runtime release number. |
-| Runtime reference | 0.2.34 | Package metadata at `0acd952`; package delivery and environment installation are separate. |
+| Runtime architecture baseline | 0.2.34 | Snapshot used for the October architecture and operations review. |
+| Agent authoring reference | 0.2.60 | [Expanded V2 metadata and direct SQL registration](../agent-authoring/artifact-reference.md) reviewed in December 2026. |
 | Deployment manifest | schema 1; `2026.10.07-v2.34` | Target discovery/capabilities; an advertised target need not have an executable deployment path. |
 | Sandbox metadata export | 2.2.0 | Historical learning fixture: [sandbox package](../../examples/metadata/data-culina-sandbox-test-client/README.md). Its version is not runtime compatibility evidence. |
 | V2 config examples | `culina.framework.config.v2.example` | Historical teaching format: `examples/config/sandbox-v2/`. |

@@ -56,7 +56,7 @@ Promote non-secret environment tokens using deployment-variable-manifest.json an
 
 secret://service-api-token and storage://inbound/example-client are not promotion tokens. Configure the applicable provider setting and CULINA_STORAGE_ROOT_INBOUND (or Spark fallback) outside metadata. The Azure secret setting is CULINA_AZURE_KEY_VAULT_ROOT; see [environment roots](../../docs/reference/config-field-reference.md#portable-secrets).
 
-The [pinned extension fragment](fragments/pinned-extension.json) is outside the contract and intentionally has no job/dependency record. It shows supported plugin mode, logical handler, distribution, and exact version only. Its destination token is declared in manifest fragments scope and DEV values; adaptation requires adding a Service job, dependencies, and a separately installed matching extension.
+The [pinned extension fragment](fragments/pinned-extension.json) is outside the contract and intentionally has no job/dependency record. It illustrates plugin mode, a logical handler, pinned distribution/version, and a portable destination. Adaptation requires a Service job, dependencies, a configured storage alias, and the installed extension.
 
 ## Structural Verification
 

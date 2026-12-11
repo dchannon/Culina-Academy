@@ -14,7 +14,7 @@
       }
     },
     "parameters": {
-      "destination": "${ENV.CUSTOM_EXPORT_DESTINATION}"
+      "destination": "storage://exports/example-client/orders"
     }
   },
   "isActive": false,

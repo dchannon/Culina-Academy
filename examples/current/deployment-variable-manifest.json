@@ -62,17 +62,6 @@
       ],
       "valueSetRequired": true,
       "defaultValueAllowed": false
-    },
-    {
-      "name": "CUSTOM_EXPORT_DESTINATION",
-      "token": "${ENV.CUSTOM_EXPORT_DESTINATION}",
-      "required": true,
-      "secret": false,
-      "scope": [
-        "fragments"
-      ],
-      "valueSetRequired": true,
-      "defaultValueAllowed": false
     }
   ],
   "failureBehavior": "failDeploymentOnMissingRequiredValue",

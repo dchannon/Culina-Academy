@@ -15,6 +15,7 @@ Interested in working with Data Culina? Visit [dataculina.com](https://dataculin
 | Understand what Culina does | [Start Here](docs/getting-started/README.md) | [Eight Video Tutorials](docs/tutorials/README.md) |
 | Trace one workflow | [Quickstart](docs/getting-started/quickstart.md) | [Architecture](docs/architecture/README.md) |
 | Configure ingestion, transformation, or service work | [Configuration Guide](docs/configuration/README.md) | [Current Examples](examples/current/README.md) |
+| Create or maintain metadata with your agent | [Agent-Assisted Metadata Authoring](docs/agent-authoring/README.md) | [Agent Instructions](AGENTS.md) |
 | Understand your platform | [Platform Guide](docs/platforms/README.md) | [Version Compatibility](docs/reference/version-compatibility.md) |
 | Monitor or diagnose a run | [Operations Guide](docs/operations/README.md) | [Diagnostic Queries](docs/troubleshooting/diagnostic-queries.md) |
 | Understand history and reporting | [History And Reporting](docs/concepts/history-and-reporting.md) | [Data Layers](docs/architecture/data-layers.md) |
@@ -57,4 +58,5 @@ npm test
 npm run validate:schemas
 npm run validate:docs
 npm run validate:examples
+npm run validate:metadata -- examples/current/contract-template --values examples/current/value-sets/dev.example.json
 ```
